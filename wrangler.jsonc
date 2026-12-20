@@ -1,0 +1,40 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fashion-os-bakadai",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "containers": [
+    {
+      "class_name": "FashionOsContainer",
+      "image": "./Dockerfile",
+      "max_instances": 3
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "FASHION_OS_CONTAINER",
+        "class_name": "FashionOsContainer"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["FashionOsContainer"]
+    }
+  ],
+  "vars": {
+    "APP_NAME": "Fashion OS",
+    "APP_ENV": "production",
+    "APP_DEBUG": "false",
+    "LOG_CHANNEL": "stderr",
+    "DB_CONNECTION": "pgsql",
+    "SESSION_DRIVER": "database",
+    "SESSION_SECURE_COOKIE": "true",
+    "CACHE_STORE": "database",
+    "QUEUE_CONNECTION": "database",
+    "SEED_DEMO_ON_DEPLOY": "false"
+  }
+}
