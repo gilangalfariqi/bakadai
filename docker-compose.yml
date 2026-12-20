@@ -1,0 +1,103 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: infra/docker/frankenphp/Dockerfile
+    container_name: fos_app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      APP_ENV: local
+      DB_HOST: postgres
+      REDIS_HOST: redis
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - fos_net
+
+  worker:
+    build:
+      context: .
+      dockerfile: infra/docker/frankenphp/Dockerfile
+    container_name: fos_worker
+    restart: unless-stopped
+    command: ["php", "artisan", "queue:work", "redis", "--sleep=3", "--tries=3", "--max-time=3600"]
+    env_file:
+      - .env
+    environment:
+      DB_HOST: postgres
+      REDIS_HOST: redis
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - fos_net
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: fos_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fashion_os
+      POSTGRES_USER: fos_owner
+      POSTGRES_PASSWORD: fos_owner_dev_secret
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - fos_pg_data:/var/lib/postgresql/data
+      - ./infra/docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fos_owner -d fashion_os"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - fos_net
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: fos_redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - fos_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - fos_net
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: fos_n8n
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      GENERIC_TIMEZONE: Asia/Jakarta
+      TZ: Asia/Jakarta
+      N8N_BASIC_AUTH_ACTIVE: "true"
+    volumes:
+      - fos_n8n_data:/home/node/.n8n
+    networks:
+      - fos_net
+
+volumes:
+  fos_pg_data:
+  fos_redis_data:
+  fos_n8n_data:
+
+networks:
+  fos_net:
+    driver: bridge

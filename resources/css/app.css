@@ -1,0 +1,489 @@
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans:
+        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar-background);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-border, currentColor);
+    }
+}
+
+:root {
+    --background: hsl(194, 46%, 95%);
+    --foreground: hsl(201, 61%, 12%);
+    --card: hsla(0, 0%, 100%, 0.72);
+    --card-foreground: hsl(201, 61%, 12%);
+    --popover: hsla(195, 50%, 99%, 0.92);
+    --popover-foreground: hsl(201, 61%, 12%);
+    --primary: hsl(192, 84%, 27%);
+    --primary-foreground: hsl(195, 100%, 98%);
+    --secondary: hsla(193, 52%, 90%, 0.78);
+    --secondary-foreground: hsl(198, 62%, 18%);
+    --muted: hsla(194, 40%, 92%, 0.72);
+    --muted-foreground: hsl(200, 24%, 38%);
+    --accent: hsla(189, 64%, 88%, 0.8);
+    --accent-foreground: hsl(196, 75%, 18%);
+    --destructive: hsl(356, 75%, 52%);
+    --destructive-foreground: hsl(0, 0%, 99%);
+    --border: hsla(195, 42%, 78%, 0.65);
+    --input: hsla(195, 38%, 82%, 0.85);
+    --ring: hsl(192, 84%, 32%);
+    --chart-1: hsl(192, 85%, 32%);
+    --chart-2: hsl(166, 70%, 36%);
+    --chart-3: hsl(206, 78%, 46%);
+    --chart-4: hsl(38, 88%, 48%);
+    --chart-5: hsl(346, 72%, 52%);
+    --radius: 0.875rem;
+    --sidebar-background: hsla(195, 52%, 98%, 0.74);
+    --sidebar-foreground: hsl(200, 40%, 22%);
+    --sidebar-primary: hsl(192, 84%, 27%);
+    --sidebar-primary-foreground: hsl(0, 0%, 100%);
+    --sidebar-accent: hsla(191, 65%, 88%, 0.7);
+    --sidebar-accent-foreground: hsl(196, 75%, 18%);
+    --sidebar-border: hsla(195, 42%, 80%, 0.55);
+    --sidebar-ring: hsl(192, 84%, 32%);
+}
+
+.dark {
+    --background: hsl(202, 65%, 7%);
+    --foreground: hsl(192, 38%, 94%);
+    --card: hsla(201, 52%, 11%, 0.68);
+    --card-foreground: hsl(192, 38%, 94%);
+    --popover: hsla(201, 55%, 10%, 0.92);
+    --popover-foreground: hsl(192, 38%, 94%);
+    --primary: hsl(188, 76%, 46%);
+    --primary-foreground: hsl(202, 72%, 8%);
+    --secondary: hsla(200, 44%, 16%, 0.76);
+    --secondary-foreground: hsl(192, 38%, 92%);
+    --muted: hsla(200, 42%, 14%, 0.68);
+    --muted-foreground: hsl(194, 22%, 68%);
+    --accent: hsla(194, 52%, 18%, 0.78);
+    --accent-foreground: hsl(190, 60%, 92%);
+    --destructive: hsl(356, 72%, 56%);
+    --destructive-foreground: hsl(0, 0%, 99%);
+    --border: hsla(193, 46%, 32%, 0.38);
+    --input: hsla(194, 40%, 24%, 0.65);
+    --ring: hsl(188, 76%, 48%);
+    --chart-1: hsl(188, 78%, 50%);
+    --chart-2: hsl(162, 68%, 46%);
+    --chart-3: hsl(206, 82%, 58%);
+    --chart-4: hsl(40, 90%, 56%);
+    --chart-5: hsl(350, 76%, 60%);
+    --sidebar-background: hsla(202, 58%, 9%, 0.78);
+    --sidebar-foreground: hsl(192, 28%, 84%);
+    --sidebar-primary: hsl(188, 76%, 46%);
+    --sidebar-primary-foreground: hsl(202, 72%, 8%);
+    --sidebar-accent: hsla(194, 52%, 18%, 0.72);
+    --sidebar-accent-foreground: hsl(190, 65%, 94%);
+    --sidebar-border: hsla(193, 46%, 30%, 0.34);
+    --sidebar-ring: hsl(188, 76%, 48%);
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-background text-foreground antialiased selection:bg-cyan-600/20 selection:text-cyan-950 dark:selection:bg-cyan-400/25 dark:selection:text-cyan-100;
+        overflow-x: clip;
+    }
+}
+
+/* ==========================================================================
+   iOS-INSPIRED LIQUID GLASS & SPRING MOTION SYSTEM (Web CSS Approximation)
+   Includes reduced-motion & reduced-transparency accessibility fallbacks.
+   ========================================================================== */
+
+:root {
+    --ios-spring: cubic-bezier(0.32, 0.72, 0, 1);
+    --ios-bounce: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes water-flow-drift {
+    0% {
+        transform: translate3d(-4%, -2%, 0) scale(1) rotate(0deg);
+    }
+    33% {
+        transform: translate3d(3%, 4%, 0) scale(1.06) rotate(2deg);
+    }
+    66% {
+        transform: translate3d(-2%, 6%, 0) scale(0.98) rotate(-2deg);
+    }
+    100% {
+        transform: translate3d(-4%, -2%, 0) scale(1) rotate(0deg);
+    }
+}
+
+@keyframes water-ripple-wave {
+    0% {
+        transform: translateX(0) translateY(0);
+    }
+    50% {
+        transform: translateX(-25%) translateY(6px);
+    }
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+@keyframes glass-wave-shimmer {
+    0% {
+        background-position: -220% 0;
+    }
+    100% {
+        background-position: 220% 0;
+    }
+}
+
+@keyframes glass-float-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.988);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes ios-island-drop {
+    from {
+        opacity: 0;
+        transform: translate3d(-50%, -18px, 0) scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(-50%, 0, 0) scale(1);
+    }
+}
+
+.liquid-flow-blob {
+    animation: water-flow-drift 18s ease-in-out infinite;
+    will-change: transform;
+}
+
+.liquid-flow-blob-slow {
+    animation: water-flow-drift 26s ease-in-out infinite reverse;
+    will-change: transform;
+}
+
+.water-wave-track {
+    animation: water-ripple-wave 16s linear infinite;
+    will-change: transform;
+}
+
+.glass-enter {
+    animation: glass-float-in 0.45s var(--ios-spring) both;
+}
+
+.glass-stagger-1 {
+    animation: glass-float-in 0.45s var(--ios-spring) 40ms both;
+}
+.glass-stagger-2 {
+    animation: glass-float-in 0.45s var(--ios-spring) 90ms both;
+}
+.glass-stagger-3 {
+    animation: glass-float-in 0.45s var(--ios-spring) 140ms both;
+}
+.glass-stagger-4 {
+    animation: glass-float-in 0.45s var(--ios-spring) 190ms both;
+}
+
+.ios-island-enter {
+    animation: ios-island-drop 0.38s var(--ios-spring) both;
+}
+
+.ios-press {
+    transition: transform 180ms var(--ios-spring), box-shadow 220ms ease, background-color 200ms ease, border-color 200ms ease;
+}
+
+.ios-press:active {
+    transform: scale(0.982);
+}
+
+.glass-topbar {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(244, 251, 253, 0.64) 100%
+    );
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow:
+        0 6px 24px -14px rgba(8, 76, 97, 0.16),
+        0 1px 0 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.dark .glass-topbar {
+    background: linear-gradient(
+        180deg,
+        rgba(8, 28, 40, 0.78) 0%,
+        rgba(5, 19, 28, 0.66) 100%
+    );
+    border-bottom: 1px solid rgba(103, 212, 232, 0.18);
+    box-shadow:
+        0 10px 28px -14px rgba(0, 0, 0, 0.6),
+        0 1px 0 0 rgba(160, 235, 248, 0.12) inset;
+}
+
+.glass-pill {
+    background: rgba(255, 255, 255, 0.64);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow:
+        0 4px 14px -6px rgba(8, 76, 97, 0.14),
+        0 1px 0 0 rgba(255, 255, 255, 0.92) inset;
+}
+
+.dark .glass-pill {
+    background: rgba(12, 40, 56, 0.62);
+    border: 1px solid rgba(110, 218, 238, 0.22);
+    box-shadow:
+        0 6px 18px -8px rgba(0, 0, 0, 0.52),
+        0 1px 0 0 rgba(160, 235, 248, 0.14) inset;
+}
+
+.glass-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.82) 0%,
+        rgba(240, 250, 253, 0.62) 100%
+    );
+    backdrop-filter: blur(22px) saturate(175%);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+        0 12px 32px -14px rgba(8, 76, 97, 0.16),
+        0 1px 0 0 rgba(255, 255, 255, 0.92) inset,
+        0 -1px 0 0 rgba(14, 116, 144, 0.06) inset;
+    transition:
+        transform 260ms var(--ios-spring),
+        box-shadow 260ms ease,
+        border-color 240ms ease;
+}
+
+.dark .glass-card {
+    background: linear-gradient(
+        145deg,
+        rgba(12, 38, 53, 0.76) 0%,
+        rgba(6, 23, 34, 0.62) 100%
+    );
+    border: 1px solid rgba(110, 218, 238, 0.22);
+    box-shadow:
+        0 16px 38px -14px rgba(0, 0, 0, 0.62),
+        0 1px 0 0 rgba(170, 240, 252, 0.18) inset,
+        0 -1px 0 0 rgba(0, 0, 0, 0.35) inset;
+}
+
+.glass-card-interactive:hover {
+    transform: translate3d(0, -3px, 0);
+    border-color: rgba(14, 145, 178, 0.48);
+    box-shadow:
+        0 20px 40px -14px rgba(8, 110, 138, 0.24),
+        0 1px 0 0 rgba(255, 255, 255, 0.96) inset;
+}
+
+.glass-card-interactive:active {
+    transform: translate3d(0, -1px, 0) scale(0.992);
+}
+
+.dark .glass-card-interactive:hover {
+    border-color: rgba(56, 211, 235, 0.46);
+    box-shadow:
+        0 20px 44px -12px rgba(0, 0, 0, 0.72),
+        0 1px 0 0 rgba(170, 240, 252, 0.28) inset;
+}
+
+.glass-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        115deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.38) 48%,
+        transparent 66%
+    );
+    background-size: 240% 100%;
+    background-position: 180% 0;
+    opacity: 0;
+    transition: opacity 260ms ease, background-position 680ms var(--ios-spring);
+}
+
+.glass-card-interactive:hover::after {
+    opacity: 1;
+    background-position: -80% 0;
+}
+
+.glass-skeleton {
+    background: linear-gradient(
+        105deg,
+        rgba(186, 224, 235, 0.34) 22%,
+        rgba(255, 255, 255, 0.78) 46%,
+        rgba(186, 224, 235, 0.34) 70%
+    );
+    background-size: 240% 100%;
+    animation: glass-wave-shimmer 1.65s ease-in-out infinite;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.dark .glass-skeleton {
+    background: linear-gradient(
+        105deg,
+        rgba(14, 52, 70, 0.48) 22%,
+        rgba(46, 128, 152, 0.44) 46%,
+        rgba(14, 52, 70, 0.48) 70%
+    );
+    background-size: 240% 100%;
+    border: 1px solid rgba(103, 212, 232, 0.16);
+}
+
+/* Unify existing card/panel surfaces inside the liquid app shell */
+.fos-liquid-shell section.bg-white,
+.fos-liquid-shell form.bg-white,
+.fos-liquid-shell div.rounded-lg.bg-white,
+.fos-liquid-shell div.rounded-xl.bg-white {
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.8) 0%,
+        rgba(241, 250, 253, 0.64) 100%
+    ) !important;
+    backdrop-filter: blur(20px) saturate(165%);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    border-color: rgba(255, 255, 255, 0.78) !important;
+    box-shadow:
+        0 12px 30px -14px rgba(8, 76, 97, 0.15),
+        0 1px 0 0 rgba(255, 255, 255, 0.9) inset;
+    border-radius: 1.125rem;
+}
+
+.dark .fos-liquid-shell section.dark\:bg-stone-950,
+.dark .fos-liquid-shell form.dark\:bg-stone-950,
+.dark .fos-liquid-shell div.rounded-lg.dark\:bg-stone-950,
+.dark .fos-liquid-shell div.rounded-xl.dark\:bg-stone-950 {
+    background: linear-gradient(
+        145deg,
+        rgba(11, 36, 51, 0.74) 0%,
+        rgba(6, 22, 33, 0.62) 100%
+    ) !important;
+    backdrop-filter: blur(20px) saturate(165%);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    border-color: rgba(110, 218, 238, 0.22) !important;
+    box-shadow:
+        0 16px 36px -14px rgba(0, 0, 0, 0.58),
+        0 1px 0 0 rgba(160, 235, 248, 0.15) inset;
+    border-radius: 1.125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .liquid-flow-blob,
+    .liquid-flow-blob-slow,
+    .water-wave-track,
+    .glass-skeleton,
+    .glass-enter,
+    .glass-stagger-1,
+    .glass-stagger-2,
+    .glass-stagger-3,
+    .glass-stagger-4,
+    .ios-island-enter {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .glass-card,
+    .glass-topbar,
+    .glass-pill,
+    .fos-liquid-shell section.bg-white,
+    .fos-liquid-shell form.bg-white,
+    .fos-liquid-shell div.rounded-lg.bg-white,
+    .fos-liquid-shell div.rounded-xl.bg-white {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: #ffffff !important;
+    }
+
+    .dark .glass-card,
+    .dark .glass-topbar,
+    .dark .glass-pill,
+    .dark .fos-liquid-shell section.dark\:bg-stone-950,
+    .dark .fos-liquid-shell form.dark\:bg-stone-950,
+    .dark .fos-liquid-shell div.rounded-lg.dark\:bg-stone-950,
+    .dark .fos-liquid-shell div.rounded-xl.dark\:bg-stone-950 {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: #081e2c !important;
+    }
+}
