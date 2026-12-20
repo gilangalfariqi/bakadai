@@ -7,6 +7,7 @@ namespace App\Providers;
 use App\Modules\Authorization\FeatureFlags;
 use App\Modules\Tenancy\TenantContext;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Octane\Events\RequestTerminated;
 
@@ -20,6 +21,10 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if ($this->app->isProduction()) {
+            URL::forceScheme('https');
+        }
+
         FeatureFlags::register();
 
         if (class_exists(RequestTerminated::class)) {
